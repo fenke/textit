@@ -1,0 +1,9 @@
+project:
+  output-dir: _docs
+
+website:
+  title: "textit"
+  site-url: "https://fenke.github.io/textit"
+  description: "Textual Projects"
+  repo-branch: main
+  repo-url: "https://github.com/fenke/textit"
