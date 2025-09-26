@@ -10,13 +10,30 @@ from datetime import datetime
 
 from textual.app import App, ComposeResult
 from textual.widgets import Digits
+from typing import ClassVar
+from textual.binding import Binding, BindingType
 
 
+# %% ../../nbs/20_clock_app.ipynb 4
 class ClockApp(App):
     CSS = """
     Screen { align: center middle; }
     Digits { width: auto; }
     """
+
+
+    BINDINGS: ClassVar[list[BindingType]] = [
+        
+        Binding(
+            "f10",
+            "quit",
+            "Quit",
+            tooltip="Quit the app and return to the command prompt.",
+            show=True,
+            priority=True,
+        )
+    ]
+    """The default key bindings."""
 
     def compose(self) -> ComposeResult:
         yield Digits("")
@@ -31,7 +48,7 @@ class ClockApp(App):
 
 
 
-# %% ../../nbs/20_clock_app.ipynb 4
+# %% ../../nbs/20_clock_app.ipynb 5
 def main():
     app = ClockApp()
     app.run()
